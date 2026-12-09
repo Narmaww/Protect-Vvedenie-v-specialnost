@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кофейня «Зерно»</title>
+<link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+<header class="header">
+<div class="container header-content">
+<a href="#" class="logo">☕ ЗЕРНО</a>
+<nav class="nav">
+<a href="#menu">Меню</a>
+<a href="#builder">Свой кофе</a>
+<a href="#booking">Бронь</a>
+<a href="#faq">Вопросы</a>
+</nav>
+<button class="cart-btn" onclick="toggleCart()">
+🛒 Корзина (<span id="cart-count">0</span>)
+</button>
+</div>
+</header>
+<section class="hero">
+<div class="container">
+<h1>Идеальный кофе каждое утро</h1>
+<p>Свежая обжарка, авторские десерты и уютная атмосфера в центре города.</p>
+<a href="#menu" class="btn">Смотреть меню</a>
+</div>
+</section>
+<section id="menu" class="menu">
+<div class="container">
+<h2>Напитки и десерты</h2>
+<div class="filter-buttons">
+<button class="filter-btn active" onclick="filterMenu('all', this)">Все позиции</button>
+<button class="filter-btn" onclick="filterMenu('coffee', this)">Кофе и чай</button>
+<button class="filter-btn" onclick="filterMenu('dessert', this)">Десерты</button>
+</div>
+<div class="menu-grid">
+<div class="card" data-category="coffee">
+<div>
+<span class="tag">Хит</span>
+<h3>Капучино</h3>
+<p>Классический эспрессо с нежной молочной пенкой.</p>
+</div>
+<div class="card-footer">
+<span class="price">220 ₽</span>
+<button class="order-btn" onclick="addToCart('Капучино', 220)">В корзину</button>
+</div>
+</div>
+<div class="card" data-category="coffee">
+<div>
+<h3>Раф Ванильный</h3>
+<p>Сливочный кофейный напиток с натуральной ванилью.</p>
+</div>
+<div class="card-footer">
+<span class="price">290 ₽</span>
+<button class="order-btn" onclick="addToCart('Раф Ванильный', 290)">В корзину</button>
+</div>
+</div>
+<div class="card" data-category="coffee">
+<div>
+<h3>Флэт Уайт</h3>
+<p>Двойной эспрессо с тонким слоем бархатистого молока.</p>
+</div>
+<div class="card-footer">
+<span class="price">250 ₽</span>
+<button class="order-btn" onclick="addToCart('Флэт Уайт', 250)">В корзину</button>
+</div>
+</div>
+<div class="card" data-category="dessert">
+<div>
+<span class="tag tag-dessert">Десерт</span>
+<h3>Чизкейк Нью-Йорк</h3>
+<p>Нежный сливочный десерт на песочной основе.</p>
+</div>
+<div class="card-footer">
+<span class="price">310 ₽</span>
+<button class="order-btn" onclick="addToCart('Чизкейк Нью-Йорк', 310)">В корзину</button>
+</div>
+</div>
+<div class="card" data-category="dessert">
+<div>
+<span class="tag tag-dessert">Десерт</span>
+<h3>Круассан с миндалём</h3>
+<p>Хрустящая выпечка с миндальным кремом и лепестками.</p>
+</div>
+<div class="card-footer">
+<span class="price">190 ₽</span>
+<button class="order-btn" onclick="addToCart('Круассан с миндалём', 190)">В корзину</button>
+</div>
+</div>
+<div class="card" data-category="coffee">
+<div>
+<h3>Матча Латте</h3>
+<p>Японский зелёный чай матча с взбитым молоком.</p>
+</div>
+<div class="card-footer">
+<span class="price">280 ₽</span>
+<button class="order-btn" onclick="addToCart('Матча Латте', 280)">В корзину</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="builder" class="builder">
+<div class="container">
+<h2>Собери свой кофе</h2>
+<div class="builder-box">
+<div class="builder-controls">
+<label>
+<span>Основа напитка:</span>
+<select id="coffee-base" onchange="calcCustomCoffee()">
+<option value="200" data-name="Латте">Латте (200 ₽)</option>
+<option value="220" data-name="Капучино">Капучино (220 ₽)</option>
+<option value="180" data-name="Американо">Американо (180 ₽)</option>
+</select>
+</label>
+<label>
+<span>Объём стакана:</span>
+<select id="coffee-size" onchange="calcCustomCoffee()">
+<option value="0" data-name="250 мл">Стандарт 250 мл (+0 ₽)</option>
+<option value="50" data-name="350 мл">Большой 350 мл (+50 ₽)</option>
+<option value="90" data-name="450 мл">Макси 450 мл (+90 ₽)</option>
+</select>
+</label>
+<label>
+<span>Молоко:</span>
+<select id="coffee-milk" onchange="calcCustomCoffee()">
+<option value="0" data-name="обычное молоко">Обычное (+0 ₽)</option>
+<option value="60" data-name="кокосовое молоко">Кокосовое (+60 ₽)</option>
+<option value="60" data-name="миндальное молоко">Миндальное (+60 ₽)</option>
+</select>
+</label>
+<label>
+<span>Сироп:</span>
+<select id="coffee-syrup" onchange="calcCustomCoffee()">
+<option value="0" data-name="без сиропа">Без сиропа (+0 ₽)</option>
+<option value="40" data-name="сироп солёная карамель">Солёная карамель (+40 ₽)</option>
+<option value="40" data-name="сироп лесной орех">Лесной орех (+40 ₽)</option>
+</select>
+</label>
+</div>
+<div class="builder-result">
+<p id="custom-desc">Латте, 250 мл, обычное молоко, без сиропа</p>
+<div class="custom-price">Итого: <span id="custom-price">200</span> ₽</div>
+<button class="btn" onclick="addCustomToCart()">Добавить в корзину</button>
+</div>
+</div>
+</div>
+</section>
+<section id="booking" class="booking">
+<div class="container">
+<h2>Забронировать столик</h2>
+<form class="booking-form" onsubmit="bookTable(event)">
+<input type="text" id="guest-name" placeholder="Ваше имя" required>
+<input type="tel" id="guest-phone" placeholder="+7 (__) --" required>
+<input type="time" id="guest-time" required>
+<select id="guest-count">
+<option value="1">1 гость</option>
+<option value="2" selected>2 гостя</option>
+<option value="3">3 гостя</option>
+<option value="4">4 гостя</option>
+</select>
+<button type="submit" class="btn">Забронировать</button>
+</form>
+</div>
+</section>
+<section id="faq" class="faq">
+<div class="container">
+<h2>Частые вопросы</h2>
+<div class="faq-list">
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFaq(this)">Есть ли у вас розетки и Wi-Fi для работы? <span>+</span></button>
+<div class="faq-answer">Да, у каждого столика вдоль стены есть розетки, а скорость бесплатного Wi-Fi — до 100 Мбит/с.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFaq(this)">Можно ли прийти с собакой? <span>+</span></button>
+<div class="faq-answer">Конечно! Мы кофейня формата dog-friendly и всегда рады гостям с питомцами.</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFaq(this)">Делаете ли вы скидку в свой стакан? <span>+</span></button>
+<div class="faq-answer">Да, при заказе любого напитка в свою термокружку действует скидка 15%.</div>
+</div>
+</div>
+</div>
+</section>
+<footer id="contacts" class="footer">
+<div class="container">
+<p>ул. Кофейная, 15 • Ежедневно с 08:00 до 22:00</p>
+<p class="phone">Телефон для связи: +7 (999) 123-45-67</p>
+</div>
+</footer>
+<div id="cart-modal" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3>Ваш заказ</h3>
+<span class="close-btn" onclick="toggleCart()">×;</span>
+</div>
+<ul id="cart-items" class="cart-items"></ul>
+<div class="modal-footer">
+<div class="total">Итого: <span id="cart-total">0</span> ₽</div>
+<button class="btn" onclick="checkout()">Оформить заказ</button>
+</div>
+</div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+let cart = [];
+function showToast(text) {
+const toast = document.getElementById('toast');
+toast.textContent = text;
+toast.classList.add('show');
+setTimeout(function() {
+toast.classList.remove('show');
+}, 3000);
+}
+function filterMenu(category, btn) {
+document.querySelectorAll('.filter-btn').forEach(function(b) {
+b.classList.remove('active');
+});
+btn.classList.add('active');
+document.querySelectorAll('.menu-grid .card').forEach(function(card) {
+if (category === 'all' || card.dataset.category === category) {
+card.style.display = 'flex';
+} else {
+card.style.display = 'none';
+}
+});
+}
+function calcCustomCoffee() {
+const base = document.getElementById('coffee-base');
+const size = document.getElementById('coffee-size');
+const milk = document.getElementById('coffee-milk');
+const syrup = document.getElementById('coffee-syrup');
+const total = Number(base.value) + Number(size.value) + Number(milk.value) + Number(syrup.value);
+const baseName = base.selectedOptions[0].dataset.name;
+const sizeName = size.selectedOptions[0].dataset.name;
+const milkName = milk.selectedOptions[0].dataset.name;
+const syrupName = syrup.selectedOptions[0].dataset.name;
+const desc = baseName + ', ' + sizeName + ', ' + milkName + ', ' + syrupName;
+document.getElementById('custom-price').textContent = total;
+document.getElementById('custom-desc').textContent = desc;
+return { name: 'Авторский ' + baseName + ' (' + sizeName + ')', price: total };
+}
+function addCustomToCart() {
+const item = calcCustomCoffee();
+addToCart(item.name, item.price);
+}
+function addToCart(name, price) {
+cart.push({ name: name, price: price });
+updateCartUI();
+showToast('☕ «' + name + '» добавлен в корзину!');
+}
+function removeFromCart(index) {
+cart.splice(index, 1);
+updateCartUI();
+}
+function updateCartUI() {
+document.getElementById('cart-count').textContent = cart.length;
+const list = document.getElementById('cart-items');
+list.innerHTML = '';
+let total = 0;
+if (cart.length === 0) {
+list.innerHTML = '<li class="empty-cart">Корзина пока пуста</li>';
+} else {
+cart.forEach(function(item, index) {
+total += item.price;
+const li = document.createElement('li');
+li.innerHTML = '<span>' + item.name + ' — <b>' + item.price + ' ₽</b></span>' +
+'<button class="remove-btn" onclick="removeFromCart(' + index + ')">✕</button>';
+list.appendChild(li);
+});
+}
+document.getElementById('cart-total').textContent = total;
+}
+function toggleCart() {
+document.getElementById('cart-modal').classList.toggle('open');
+updateCartUI();
+}
+function checkout() {
+if (cart.length === 0) {
+showToast('Сначала добавьте что-нибудь в корзину!');
+return;
+}
+cart = [];
+updateCartUI();
+toggleCart();
+showToast('✅ Заказ принят! Начинаем готовить.');
+}
+function bookTable(event) {
+event.preventDefault();
+const name = document.getElementById('guest-name').value;
+const time = document.getElementById('guest-time').value;
+showToast('🎉 ' + name + ', столик забронирован на ' + time + '!');
+event.target.reset();
+}
+function toggleFaq(button) {
+const item = button.parentElement;
+item.classList.toggle('open');
+button.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+}
+</script>
+</body>
+</html>
